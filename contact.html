@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Request a quote | Midland Global Supply</title>
+<meta name="description" content="Request a quote for synthetic rubber, natural rubber, carbon black or polymers. Email info@midlandglobalsupply.com or call +1 773 590 2395.">
+<link rel="icon" type="image/png" href="assets/logo/favicon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=11">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="util"><div class="wrap">
+  <span><a href="mailto:info@midlandglobalsupply.com">info@midlandglobalsupply.com</a><a href="tel:+17735902395">+1 773 590 2395</a></span>
+  <span class="addr">Skokie, Illinois, USA</span>
+</div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Midland Global Supply, home">
+      <img class="logo-light" src="assets/logo/logo-horizontal.svg" alt="" width="260" height="30">
+      <img class="logo-dark" src="assets/logo/logo-horizontal-white.svg" alt="Midland Global Supply" width="260" height="30">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="rubber.html">Rubber</a><a href="polymers.html">Polymers on request</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a><a class="btn btn-primary" href="contact.html">Request a quote</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="phead solo"><div class="wrap">
+  <div><div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+  <h1>Request a quote</h1>
+  <p>Tell us what you need and where it is going. We reply in writing with price, packing and lead time.</p></div>
+</div></div>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
+.ct .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,36px);box-shadow:var(--shadow)}
+.side{background:var(--stone);border-radius:var(--r);padding:28px}
+.side h2{font-size:1.5rem}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.side li{display:flex;gap:14px;align-items:flex-start}
+.side small{display:block;color:var(--muted);font-size:.85rem}
+.side a{font-weight:500;font-size:1.05rem;text-decoration:none}.side a:hover{text-decoration:underline}
+.side figure{margin:24px 0 0;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#e9eef5}
+.side figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section aria-label="Quote request"><div class="wrap ct">
+  <div class="box"><form class="rfq" novalidate>
+    <div class="f"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="c-company">Company</label><input id="c-company" name="company" autocomplete="organization" required></div>
+    <div class="f"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="product">Product</label><select id="product" name="product" required><option value="">Select a product</option><option value="sbr">SBR</option><option value="nbr">NBR</option><option value="epdm">EPDM</option><option value="br">BR</option><option value="cr">CR (neoprene)</option><option value="iir">IIR / halobutyl</option><option value="tsr">Natural rubber, TSR (SMR / STR / SIR)</option><option value="rss">Natural rubber, RSS</option><option value="cb">Carbon black</option><option value="polymer">Polymer on request</option><option value="other">Other</option></select></div>
+    <div class="f"><label for="c-country">Country</label><input id="c-country" name="country" autocomplete="country-name" required></div>
+    <div class="f"><label for="c-phone">Phone or WhatsApp <small>(optional)</small></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="f"><label for="c-grade">Grade or specification <small>(optional)</small></label><input id="c-grade" name="grade" placeholder="e.g. SBR 1502, SMR 20, N330"></div>
+    <div class="f"><label for="c-port">Destination port <small>(optional)</small></label><input id="c-port" name="port" placeholder="e.g. Santos, Brazil"></div>
+    <div class="f"><label for="c-inco">Incoterm <small>(optional)</small></label><select id="c-inco" name="inco"><option value="">Not sure yet</option><option>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option><option>EXW</option></select></div>
+    <div class="f"><label for="c-qty">Quantity</label><div class="qty"><input id="c-qty" name="qty" inputmode="decimal" required><select aria-label="Unit" name="unit"><option>MT</option><option>kg</option><option>Containers</option></select></div></div>
+    <div class="f full"><label for="c-msg">Message <small>(optional)</small></label><textarea id="c-msg" name="msg" placeholder="Packing, delivery window, documents your plant needs"></textarea></div>
+    <div class="actions"><button class="btn btn-primary" type="submit">Send request</button><span class="note">Goes to info@midlandglobalsupply.com</span></div>
+    <p class="rfq-status" role="status" tabindex="-1" hidden>Preview only: this demo does not send yet. On the live site your request will reach info@midlandglobalsupply.com.</p>
+  </form></div>
+  <aside class="side" aria-labelledby="side-h">
+    <h2 id="side-h">Contact</h2>
+    <ul>
+      <li><svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+</svg><div><small>Email</small><a href="mailto:info@midlandglobalsupply.com">info@midlandglobalsupply.com</a></div></li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+</svg><div><small>Phone</small><a href="tel:+17735902395">+1 773 590 2395</a></div></li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg><div><small>Location</small>Skokie, Illinois, USA</div></li>
+    </ul>
+    <figure><img src="assets/img/hero-port.jpg" alt="Container ship alongside cranes at a sunny port" width="1600" height="1025" loading=lazy decoding=async></figure>
+  </aside>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="logo-light" src="assets/logo/logo-horizontal.svg" alt="" width="276" height="32">
+        <img class="logo-dark" src="assets/logo/logo-horizontal-white.svg" alt="Midland Global Supply" width="276" height="32">
+        <p>Synthetic rubber, natural rubber and carbon black for manufacturers, supplied from Skokie, Illinois to buyers worldwide.</p>
+      </div>
+      <div><h3>Products</h3><ul>
+        <li><a href="rubber.html#synthetic">Synthetic rubber</a></li>
+        <li><a href="rubber.html#natural">Natural rubber</a></li>
+        <li><a href="rubber.html#carbon-black">Carbon black</a></li>
+        <li><a href="polymers.html">Polymers on request</a></li></ul></div>
+      <div><h3>Company</h3><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#markets">Markets</a></li>
+        <li><a href="contact.html">Request a quote</a></li></ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><a href="mailto:info@midlandglobalsupply.com">info@midlandglobalsupply.com</a></li>
+        <li><a href="tel:+17735902395">+1 773 590 2395</a></li>
+        <li>Skokie, Illinois, USA</li></ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; <span id="year">2026</span> Midland Global Supply Inc.</span><span>Photos: Unsplash</span></div>
+  </div>
+</footer>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/site.js?v=11"></script>
+</body>
+</html>
