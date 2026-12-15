@@ -195,7 +195,7 @@
 
       if (wide && steps.length) {
         steps.forEach((li, i) => ScrollTrigger.create({
-          trigger: li, start: 'top 60%', end: 'bottom 60%',
+          trigger: li, start: 'top 55%', end: 'bottom 55%',
           onToggle: self => { if (self.isActive) setStep(i); }
         }));
       }

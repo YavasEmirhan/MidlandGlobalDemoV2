@@ -8,7 +8,7 @@
 <meta name="description" content="US-based supplier of synthetic rubber, natural rubber and carbon black for manufacturers worldwide. Plastics and other polymers sourced on request.">
 <link rel="icon" type="image/png" href="assets/logo/favicon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Young+Serif&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 <script type="importmap">{"imports":{"three":"./assets/js/vendor/three/three.module.min.js"}}</script>
 
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
@@ -236,7 +236,7 @@
 @keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
 .tile{margin:0;position:relative;width:clamp(220px,24vw,320px);aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#dfe6ef}
 .tile img{width:100%;height:100%;object-fit:cover}
-.tile figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--navy);font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:999px}
+.tile figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:#1F2933;font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.marquee{animation:none;width:auto;overflow-x:auto;padding-inline:16px}.marquee .dup{display:none}}
 </style>
 <section class="ind" aria-labelledby="ind-h">
@@ -376,11 +376,11 @@
 
 <style>
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.how-pic{position:sticky;top:110px;margin:0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#dfe6ef}
+.how-pic{position:sticky;top:calc(50vh + 36px - min(31vh,270px));height:min(62vh,540px);margin:0;border-radius:10px;overflow:hidden;background:#dfe6ef}
 .how-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
 .how-pic img.on{opacity:1;transform:none}
 .how ol{list-style:none;margin:0;padding:0}
-.how li{min-height:52vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.4;transition:opacity .5s}
+.how li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.4;transition:opacity .5s}
 .how li.on{opacity:1}
 .how li .ico{width:34px;height:34px;margin-bottom:14px}
 .how li p{color:var(--muted);font-size:1.075rem}
@@ -624,7 +624,7 @@
 </footer>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/js/site.js?v=11"></script>
+<script src="assets/js/site.js?v=12"></script>
 <script type="module" src="assets/js/logo3d.js"></script>
 </body>
 </html>
