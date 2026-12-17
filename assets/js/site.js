@@ -29,6 +29,132 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(tick));
   }
 
+  // ---- quote list, shared by the catalog pages, the tray and the contact page
+  const QKEY = 'mgs-quote';
+  let qMem = [];
+  const qLoad = () => { try { const v = JSON.parse(localStorage.getItem(QKEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return qMem; } };
+  const qSave = list => { qMem = list; try { localStorage.setItem(QKEY, JSON.stringify(list)); } catch (e) {} };
+  // a list can also arrive in the URL (contact.html?q=sbr,nbr), for browsers without storage
+  const qParam = new URLSearchParams(location.search).get('q');
+  const tray = document.querySelector('.tray');
+  const addBtns = [...document.querySelectorAll('.card .add')];
+  const names = Object.fromEntries(addBtns.map(b => [b.dataset.id, b.dataset.name]));
+  const syncQuote = () => {
+    const list = qLoad();
+    const ids = new Set(list.map(x => x.id));
+    addBtns.forEach(b => b.setAttribute('aria-pressed', String(ids.has(b.dataset.id))));
+    if (!tray) return;
+    tray.hidden = list.length === 0;
+    tray.querySelector('.tray-n').textContent = list.length;
+    tray.querySelector('.tray-w').textContent = list.length === 1 ? 'product' : 'products';
+    tray.querySelector('.tray-list').textContent = list.map(x => x.name.split(' ')[0]).join(', ');
+    tray.querySelector('a').href = 'contact.html?q=' + encodeURIComponent(list.map(x => x.id).join(','));
+  };
+  addBtns.forEach(b => b.addEventListener('click', () => {
+    let list = qLoad();
+    if (list.some(x => x.id === b.dataset.id)) list = list.filter(x => x.id !== b.dataset.id);
+    else list.push({ id: b.dataset.id, name: b.dataset.name });
+    qSave(list); syncQuote();
+  }));
+  tray?.querySelector('[data-clear]').addEventListener('click', () => { qSave([]); syncQuote(); });
+  syncQuote();
+
+  // ---- catalog: group tabs, application filter, first six cards, then "view all"
+  document.querySelectorAll('.cat').forEach(cat => {
+    const cards = [...cat.querySelectorAll('.card')];
+    const tabs = [...cat.querySelectorAll('.tabs button')];
+    const sel = cat.querySelector('.appsel select');
+    const more = cat.querySelector('.more');
+    const moreBtn = more.querySelector('button');
+    const count = cat.querySelector('.cat-count b');
+    const empty = cat.querySelector('.cat-empty');
+    const limit = () => matchMedia('(max-width: 620px)').matches ? 3 : 6;
+    let fam = 'all', all = false;
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+      let k = 0;
+      es.forEach(e => { if (e.isIntersecting) { e.target.style.animationDelay = (k++ * 0.08) + 's'; e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' }) : null;
+    const render = () => {
+      const app = sel.value;
+      const match = cards.filter(c => (fam === 'all' || fam.split(',').includes(c.dataset.fam)) && (!app || c.dataset.app.split(' ').includes(app)));
+      const filtered = fam !== 'all' || app;
+      const shown = filtered || all ? match : match.slice(0, limit());
+      cards.forEach(c => {
+        const on = shown.includes(c);
+        if (on && c.classList.contains('off')) { c.classList.remove('in'); io ? io.observe(c) : c.classList.add('in'); }
+        c.classList.toggle('off', !on);
+      });
+      count.textContent = match.length;
+      empty.hidden = match.length > 0;
+      more.hidden = filtered || all || match.length <= limit();
+      moreBtn.setAttribute('aria-expanded', String(all));
+    };
+    cards.forEach(c => { c.classList.add('off'); });
+    tabs.forEach(t => t.addEventListener('click', () => {
+      fam = t.dataset.fam;
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+      render();
+    }));
+    sel.addEventListener('change', render);
+    moreBtn.addEventListener('click', () => {
+      all = true; render();
+      const first = cards.filter(c => !c.classList.contains('off'))[limit()];
+      first?.querySelector('.add').focus({ preventScroll: true });
+    });
+    empty.querySelector('[data-reset]').addEventListener('click', () => { sel.value = ''; tabs[0].click(); });
+    // old links such as rubber.html#natural open that group
+    const anchor = location.hash && document.querySelector(`.anchor${location.hash.replace(/[^#\w-]/g, '')}`);
+    const tab = anchor && tabs.find(t => t.dataset.fam === anchor.dataset.tab);
+    if (tab) { tab.click(); requestAnimationFrame(() => cat.scrollIntoView()); } else render();
+  });
+
+  // ---- contact page: show the picked products and send them with the form
+  const qbox = document.querySelector('.qlist');
+  if (qbox) {
+    if (qParam) {
+      const have = qLoad();
+      const ids = qParam.split(',').filter(Boolean);
+      if (!have.length && ids.length) qSave(ids.map(id => ({ id, name: id.toUpperCase() })));
+    }
+    const form = document.querySelector('.rfq');
+    let hidden = form.querySelector('input[name=items]');
+    if (!hidden) { hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = 'items'; form.prepend(hidden); }
+    const draw = () => {
+      const list = qLoad();
+      qbox.hidden = list.length === 0;
+      qbox.querySelector('.q-n').textContent = list.length;
+      const ul = qbox.querySelector('ul');
+      ul.textContent = '';
+      list.forEach(x => {
+        const li = document.createElement('li');
+        const [code, ...rest] = x.name.split(' ');
+        const t = document.createElement('span');
+        const b = document.createElement('b'); b.textContent = code;
+        t.append(b, document.createTextNode(' ' + rest.join(' ')));
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.setAttribute('aria-label', 'Remove ' + x.name); rm.textContent = '\u2715';
+        rm.addEventListener('click', () => { qSave(qLoad().filter(y => y.id !== x.id)); draw(); });
+        li.append(t, rm); ul.append(li);
+      });
+      hidden.value = list.map(x => x.name).join('; ');
+      const prod = form.querySelector('select[name=product]');
+      if (prod && list.length) { prod.required = false; }
+    };
+    draw();
+  }
+
+  // ---- contact page: live local time at the office
+  const clock = document.querySelector('[data-clock]');
+  if (clock) {
+    const day = document.querySelector('[data-clock-day]');
+    const tick = () => {
+      const now = new Date();
+      clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      day.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'long' }).format(now) + ', Central Time';
+    };
+    tick(); setInterval(tick, 20000);
+  }
+
   // label stacked table cells with their column heading (used on phones)
   for (const t of document.querySelectorAll('table.stack')) {
     const heads = [...t.tHead.rows[0].cells].map(c => c.textContent.trim());
