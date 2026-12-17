@@ -177,10 +177,10 @@ html:not(.js) .steplabel{display:none}
 .crumbs a{color:inherit}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--signal);
   border:1px solid rgba(255,194,14,.35);background:rgba(255,194,14,.07);border-radius:999px;padding:6px 14px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:clamp(28px,4vw,44px) 0 0;max-width:560px}
-.facts div{border-top:1px solid var(--line);padding:14px 16px 0 0}
-.facts dt{font-family:var(--mono);font-weight:500;font-size:clamp(1.25rem,2vw,1.6rem);color:var(--head-ink);letter-spacing:-.02em}
-.facts dd{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.ph-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:clamp(28px,4vw,44px) 0 0;max-width:560px}
+.ph-facts div{border-top:1px solid var(--line);padding:14px 16px 0 0}
+.ph-facts dt{font-family:var(--mono);font-weight:500;font-size:clamp(1.25rem,2vw,1.6rem);color:var(--head-ink);letter-spacing:-.02em}
+.ph-facts dd{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 .mosaic{display:grid;gap:12px}
 .mosaic figure{margin:0;border-radius:12px;overflow:hidden;background:#1a222c}
 .mosaic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -246,9 +246,9 @@ html:not(.js) .steplabel{display:none}
 .add[aria-pressed=true] .a-off{display:none}
 .add .a-off{display:inline-flex;align-items:center;gap:8px}
 .cat-empty{color:var(--muted);text-align:center;margin:28px 0 0}
-.more{display:flex;justify-content:center;margin-top:34px}
-.more[hidden]{display:none}
-.more .btn{gap:10px}
+.cat .more{display:flex;justify-content:center;margin-top:34px}
+.cat .more[hidden]{display:none}.cat .more:hover{text-decoration:none}
+.cat .more .btn{gap:10px}
 
 .tray{position:fixed;z-index:60;left:50%;bottom:16px;transform:translateX(-50%);width:min(980px,calc(100% - 24px));
   background:rgba(20,26,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #2f3a47;
@@ -277,7 +277,7 @@ html:not(.js) .steplabel{display:none}
 
 .manifest{padding-block:clamp(56px,8vw,112px);border-bottom:1px solid var(--line)}
 .manifest p{font-family:var(--head);font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.2;color:var(--head-ink);max-width:24ch;margin:0}
-.manifest em{font-style:normal;color:var(--blue);background:linear-gradient(transparent 88%,rgba(255,194,14,.55) 88%)}
+.manifest em{font-style:normal;color:var(--blue)}
 .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .rules li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .rules h3{font-size:1.15rem;margin:0}.rules p{margin:0;color:var(--muted);font-size:.95rem}
@@ -323,7 +323,7 @@ html:not(.js) .steplabel{display:none}
 @media (max-width:620px){
   .cards,.rules{grid-template-columns:minmax(0,1fr)}
   .order .steps5{grid-template-columns:minmax(0,1fr)}
-  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ph-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mosaic.n3{aspect-ratio:4/3}
   .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
   .tabs button{flex:none}
