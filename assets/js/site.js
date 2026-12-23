@@ -161,6 +161,16 @@
     for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => { c.dataset.l = heads[i] || ''; });
   }
 
+  // Products dropdown in the main nav: opens on click, closes on Esc, outside click or focus leaving it
+  document.querySelectorAll('.dd').forEach(dd => {
+    const b = dd.querySelector('.dd-btn');
+    const set = open => { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+    dd.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+    dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
+  });
+
   // mobile menu
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');

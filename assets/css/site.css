@@ -334,3 +334,24 @@ html:not(.js) .steplabel{display:none}
   .clock{min-width:0}
 }
 .appsel select{width:auto;flex:none}
+
+/* ---------------------------------------------------------------- v5: Products dropdown in the main nav */
+.dd{position:relative}
+.dd-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.dd-btn:hover{background:var(--stone)}
+.dd.cur .dd-btn{color:var(--blue)}
+.dd-btn .i{transition:transform .2s}
+.dd.open .dd-btn .i{transform:rotate(180deg)}
+.dd-menu{position:absolute;z-index:80;top:calc(100% + 10px);left:50%;min-width:300px;display:grid;gap:4px;padding:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s,transform .18s,visibility .18s}
+.dd.open .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav .dd-menu a{display:grid;gap:2px;padding:12px 14px;border-radius:8px}
+.dd-menu b{font-weight:600;color:var(--head-ink)}
+.dd-menu small{color:var(--muted);font-size:.85rem;font-weight:400}
+.dd-menu a[aria-current=page] b{color:var(--blue)}
+@media (max-width:920px){
+  .dd-btn{width:100%;justify-content:space-between;padding:14px 8px}
+  .dd-menu{position:static;min-width:0;transform:none;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 6px 8px;padding:0 0 0 8px;background:transparent}
+  .dd.open .dd-menu{display:grid;transform:none}
+}
