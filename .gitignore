@@ -1,0 +1,15 @@
+# Gizli değerler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Yedek ve yerel dosyalar
+*.bak
+*.zip
+node_modules/
+.wrangler/
+.DS_Store
