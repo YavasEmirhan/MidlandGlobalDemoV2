@@ -355,3 +355,11 @@ html:not(.js) .steplabel{display:none}
   .dd-menu{position:static;min-width:0;transform:none;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 6px 8px;padding:0 0 0 8px;background:transparent}
   .dd.open .dd-menu{display:grid;transform:none}
 }
+
+/* v6: about manifest with photo, US flag by the logo */
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand .flag{flex:none;border-radius:2px;box-shadow:0 0 0 1px rgb(255 255 255 / .18)}
+.mf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mf-pic{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mf-pic img{display:block;width:100%;height:100%;aspect-ratio:1812/860;object-fit:cover}
+@media (max-width:920px){.mf-grid{grid-template-columns:1fr}.brand{gap:9px}.brand .flag{width:21px;height:11px}}
