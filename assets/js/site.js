@@ -29,6 +29,11 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(tick));
   }
 
+  // ---- page language: English pages and their Spanish twins (*-es.html)
+  const ES = document.documentElement.lang.startsWith('es');
+  const TXT = ES ? { one: 'producto', many: 'productos', remove: 'Quitar ', tz: ', hora del Centro', loc: 'es' }
+                 : { one: 'product', many: 'products', remove: 'Remove ', tz: ', Central Time', loc: 'en-US' };
+
   // ---- quote list, shared by the catalog pages, the tray and the contact page
   const QKEY = 'mgs-quote';
   let qMem = [];
@@ -46,9 +51,10 @@
     if (!tray) return;
     tray.hidden = list.length === 0;
     tray.querySelector('.tray-n').textContent = list.length;
-    tray.querySelector('.tray-w').textContent = list.length === 1 ? 'product' : 'products';
+    tray.querySelector('.tray-w').textContent = list.length === 1 ? TXT.one : TXT.many;
     tray.querySelector('.tray-list').textContent = list.map(x => x.name.split(' ')[0]).join(', ');
-    tray.querySelector('a').href = 'contact.html?q=' + encodeURIComponent(list.map(x => x.id).join(','));
+    const ta = tray.querySelector('a');
+    ta.href = ta.getAttribute('href').split('?')[0] + '?q=' + encodeURIComponent(list.map(x => x.id).join(','));
   };
   addBtns.forEach(b => b.addEventListener('click', () => {
     let list = qLoad();
@@ -119,6 +125,9 @@
     const form = document.querySelector('.rfq');
     let hidden = form.querySelector('input[name=items]');
     if (!hidden) { hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = 'items'; form.prepend(hidden); }
+    let local = {};
+    try { local = JSON.parse(qbox.dataset.names || '{}'); } catch (e) {}
+    const label = x => local[x.id] || x.name;
     const draw = () => {
       const list = qLoad();
       qbox.hidden = list.length === 0;
@@ -127,16 +136,16 @@
       ul.textContent = '';
       list.forEach(x => {
         const li = document.createElement('li');
-        const [code, ...rest] = x.name.split(' ');
+        const [code, ...rest] = label(x).split(' ');
         const t = document.createElement('span');
         const b = document.createElement('b'); b.textContent = code;
         t.append(b, document.createTextNode(' ' + rest.join(' ')));
         const rm = document.createElement('button');
-        rm.type = 'button'; rm.setAttribute('aria-label', 'Remove ' + x.name); rm.textContent = '\u2715';
+        rm.type = 'button'; rm.setAttribute('aria-label', TXT.remove + label(x)); rm.textContent = '\u2715';
         rm.addEventListener('click', () => { qSave(qLoad().filter(y => y.id !== x.id)); draw(); });
         li.append(t, rm); ul.append(li);
       });
-      hidden.value = list.map(x => x.name).join('; ');
+      hidden.value = list.map(label).join('; ');
       const prod = form.querySelector('select[name=product]');
       if (prod && list.length) { prod.required = false; }
     };
@@ -149,8 +158,9 @@
     const day = document.querySelector('[data-clock-day]');
     const tick = () => {
       const now = new Date();
-      clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
-      day.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'long' }).format(now) + ', Central Time';
+      clock.textContent = new Intl.DateTimeFormat(TXT.loc, { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      const wd = new Intl.DateTimeFormat(TXT.loc, { timeZone: 'America/Chicago', weekday: 'long' }).format(now);
+      day.textContent = wd.charAt(0).toUpperCase() + wd.slice(1) + TXT.tz;
     };
     tick(); setInterval(tick, 20000);
   }

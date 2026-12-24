@@ -363,3 +363,11 @@ html:not(.js) .steplabel{display:none}
 .mf-pic{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .mf-pic img{display:block;width:100%;height:100%;aspect-ratio:1812/860;object-fit:cover}
 @media (max-width:920px){.mf-grid{grid-template-columns:1fr}.brand{gap:9px}.brand .flag{width:21px;height:11px}}
+
+/* v7: EN / ES language switch in the main menu */
+.lang-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px;margin-inline:4px 2px}
+.lang-sw a{font:500 .78rem/1 var(--mono);letter-spacing:.04em;padding:7px 9px;border-radius:999px;color:var(--muted);text-decoration:none;min-width:34px;text-align:center}
+.lang-sw a:hover{color:var(--head-ink)}
+.lang-sw a[aria-current]{background:var(--card);color:var(--head-ink);box-shadow:inset 0 0 0 1px var(--line)}
+.lang-sw a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:920px){.lang-sw{align-self:flex-start;margin:8px 0 4px}.lang-sw a{padding:11px 14px;min-width:48px}}
