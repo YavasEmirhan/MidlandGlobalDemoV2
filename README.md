@@ -1,6 +1,6 @@
 # Midland Global Supply — Kurumsal Web Sitesi
 
-ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geliştirilen, İngilizce ve İspanyolca altışar sayfalı, derleme gerektirmeyen statik bir web sitesi. Site bir Cloudflare Worker üzerinden yayınlanır; teklif formu Cloudflare Email Service ile e-posta gönderir.
+ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geliştirilen, İngilizce ve İspanyolca altışar sayfalı, derleme gerektirmeyen statik bir web sitesi. Site Cloudflare Pages üzerinden yayınlanır; teklif formu bir Pages Function ve Resend ile e-posta gönderir.
 
 ## Teknik özet
 
@@ -32,14 +32,14 @@ Ardından tarayıcıda http://localhost:8000 adresini açın. ES modülleri nede
 
 ## Teklif formu
 
-Formlar `POST /api/quote` adresine gönderilir. `worker.js` formu doğrular, istenmeyen gönderimleri eler ve talebi Cloudflare Email Service ile info@midlandglobalsupply.com adresine HTML e-posta olarak iletir. E-postanın "yanıtla" adresi müşterinin kendisidir. `worker.js`, `work/quote_fn.js` şablonundan üretilir.
+Formlar `POST /api/quote` adresine gönderilir. `functions/api/quote.js` (Cloudflare Pages Function) formu doğrular, istenmeyen gönderimleri eler ve talebi Resend üzerinden info@midlandglobalsupply.com adresine HTML e-posta olarak iletir. E-postanın "yanıtla" adresi müşterinin kendisidir. Dosya `work/quote_fn.js` şablonundan üretilir.
 
-## Yayın (Cloudflare Workers)
+## Yayın
 
-- `wrangler.jsonc` Worker'ı tanımlar: sayfalar `ASSETS` ile sunulur, `/api/*` istekleri `worker.js`'e gider, `EMAIL` bağlantısı yalnızca info@midlandglobalsupply.com adresine gönderim yapar.
-- Cloudflare > Workers & Pages > bu repoya bağlı Worker. `main` dalına yapılan her yükleme siteyi otomatik günceller.
-- Email Service > Email Sending'de `midlandglobalsupply.com` alan adı tanımlıdır, info@ adresi doğrulanmış hedef adrestir. Google Workspace'in MX kayıtlarına dokunulmaz.
-- `_headers` güvenlik başlıklarını ve önbellek kurallarını tanımlar. Satır içi bir script değişirse CSP'deki sha256 değerleri güncellenmelidir. `.assetsignore` README ve yapılandırma dosyalarının yayınlanmasını engeller.
+- **Sunucu:** NNC Cloudflare hesabında (web@navynightcreative.com) bu repoya bağlı Pages projesi. Build komutu yok, çıktı klasörü `/`. `main` dalına yapılan her yükleme siteyi otomatik günceller.
+- **Gizli değişken:** Pages > Settings > Variables and secrets: `RESEND_API_KEY`. İsteğe bağlı: `QUOTE_TO`, `QUOTE_FROM`.
+- **Alan adı:** `midlandglobalsupply.com` DNS'i ayrı bir Cloudflare hesabında durur. `www` kaydı Pages projesine CNAME ile bağlanır; Resend'in doğrulama kayıtları da aynı DNS'e eklenir. Google Workspace'in MX, SPF ve DKIM kayıtlarına dokunulmaz.
+- `_headers` güvenlik başlıklarını ve önbellek kurallarını tanımlar. Satır içi bir script değişirse CSP'deki sha256 değerleri güncellenmelidir.
 
 ## Not
 
