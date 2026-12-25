@@ -215,13 +215,38 @@
     if ([...sel.options].some(o => o.value === v)) sel.value = v;
   }
 
-  // quote forms: preview only, no backend yet
+  // quote forms: sent to /api/quote, which emails the request to Midland
+  const MSG = ES ? {
+    sending: 'Enviando…', ok: 'Gracias. Recibimos su solicitud y le responderemos por escrito a la brevedad.',
+    fail: 'No pudimos enviar su solicitud. Inténtelo de nuevo o escríbanos a info@midlandglobalsupply.com.',
+    preview: 'Vista previa: el formulario se conecta cuando el sitio esté publicado. Mientras tanto, escríbanos a info@midlandglobalsupply.com.'
+  } : {
+    sending: 'Sending…', ok: 'Thank you. We received your request and will reply in writing shortly.',
+    fail: 'We could not send your request. Please try again or email info@midlandglobalsupply.com.',
+    preview: 'Preview: the form goes live with the published site. Until then, email info@midlandglobalsupply.com.'
+  };
   for (const form of document.querySelectorAll('form.rfq')) {
     const out = form.querySelector('.rfq-status');
-    form.addEventListener('submit', e => {
+    const btn = form.querySelector('button[type=submit]');
+    const say = (text, kind) => { out.textContent = text; out.dataset.kind = kind; out.hidden = false; out.focus(); };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      if (out) { out.hidden = false; out.focus(); }
+      const data = new FormData(form);
+      const pg = (location.pathname.split('/').pop() || 'index').replace(/(-es)?\.html$/, '');
+      data.set('page', (ES ? 'Spanish site, ' : 'English site, ') + (pg === 'index' ? 'home' : pg) + ' page');
+      data.set('items', qLoad().map(x => x.id).join(','));
+      const label = btn.textContent; btn.disabled = true; btn.textContent = MSG.sending;
+      try {
+        const r = await fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        // no JSON back means the sending code is not on this server (demo hosting): say so instead of failing
+        if (!(r.headers.get('content-type') || '').includes('application/json')) { say(MSG.preview, 'info'); return; }
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+        say(MSG.ok, 'ok'); form.reset(); qSave([]); syncQuote(); if (qbox) qbox.hidden = true;
+      } catch (err) {
+        say(MSG.fail, 'error');
+      } finally { btn.disabled = false; btn.textContent = label; }
     });
   }
 

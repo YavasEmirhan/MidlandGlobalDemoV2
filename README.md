@@ -1,6 +1,6 @@
 # Midland Global Supply — Kurumsal Web Sitesi
 
-ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geliştirilen, beş sayfalı, sunucusuz ve derleme gerektirmeyen statik bir web mimarisi.
+ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geliştirilen, İngilizce ve İspanyolca altışar sayfalı, derleme gerektirmeyen statik bir web sitesi. Teklif formu Cloudflare Pages Functions ve Resend ile e-posta gönderir.
 
 ## Teknik özet
 
@@ -13,7 +13,14 @@ ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geli
 
 ## Sayfalar
 
-`index.html` ana sayfa · `rubber.html` kauçuk ve karbon siyahı · `polymers.html` talep üzerine polimerler · `about.html` şirket ve pazarlar · `contact.html` iletişim ve teklif formu
+| İngilizce | İspanyolca | İçerik |
+|---|---|---|
+| `index.html` | `index-es.html` | Ana sayfa |
+| `rubber.html` | `rubber-es.html` | Kauçuk ve karbon siyahı kataloğu |
+| `polymers.html` | `polymers-es.html` | Plastik ve polimer kataloğu |
+| `about.html` | `about-es.html` | Şirket, değerler ve pazarlar |
+| `contact.html` | `contact-es.html` | İletişim ve teklif formu |
+| `privacy.html` | `privacy-es.html` | Gizlilik politikası |
 
 ## Çalıştırma
 
@@ -21,8 +28,20 @@ ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geli
 python3 -m http.server 8000
 ```
 
-Ardından tarayıcıda http://localhost:8000 adresini açın. ES modülleri nedeniyle site dosyaya çift tıklanarak değil, yerel sunucu üzerinden açılmalıdır.
+Ardından tarayıcıda http://localhost:8000 adresini açın. ES modülleri nedeniyle site dosyaya çift tıklanarak değil, yerel sunucu üzerinden açılmalıdır. Bu şekilde açıldığında formlar mail göndermez, "önizleme" mesajı gösterir.
+
+## Teklif formu
+
+Formlar `POST /api/quote` adresine gönderilir. `functions/api/quote.js` formu doğrular, istenmeyen gönderimleri eler ve talebi Resend üzerinden info@midlandglobalsupply.com adresine HTML e-posta olarak iletir. E-postanın "yanıtla" adresi müşterinin kendisidir.
+
+## Canlıya alma (Cloudflare Pages)
+
+1. Cloudflare > Workers & Pages > Create > Pages > bu repoya bağlanın. Build komutu yok, çıktı klasörü `/`.
+2. Settings > Variables and secrets: `RESEND_API_KEY` (secret, Resend panelinden). İsteğe bağlı: `QUOTE_TO`, `QUOTE_FROM`.
+3. Resend > Domains: `midlandglobalsupply.com` ekleyin, verdiği DNS kayıtlarını Cloudflare DNS'e girin. Google Workspace'in MX kayıtlarına dokunmayın.
+4. Pages > Custom domains: `midlandglobalsupply.com` ve `www.midlandglobalsupply.com`. Alan adı aynı Cloudflare hesabında olmalıdır.
+5. `_headers` güvenlik başlıklarını ve önbellek kurallarını tanımlar. Satır içi bir script değişirse CSP'deki sha256 değerleri güncellenmelidir.
 
 ## Not
 
-Teklif formları önizleme modundadır, henüz gönderim yapmaz. Fotoğraflar Unsplash kaynaklıdır, haritadaki rotalar temsilidir.
+Haritadaki rotalar temsilidir.
