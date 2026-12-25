@@ -1,6 +1,6 @@
 # Midland Global Supply — Kurumsal Web Sitesi
 
-ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geliştirilen, İngilizce ve İspanyolca altışar sayfalı, derleme gerektirmeyen statik bir web sitesi. Teklif formu Cloudflare Pages Functions ve Resend ile e-posta gönderir.
+ABD merkezli kauçuk hammadde tedarikçisi Midland Global Supply Inc. için geliştirilen, İngilizce ve İspanyolca altışar sayfalı, derleme gerektirmeyen statik bir web sitesi. Site bir Cloudflare Worker üzerinden yayınlanır; teklif formu Cloudflare Email Service ile e-posta gönderir.
 
 ## Teknik özet
 
@@ -32,15 +32,14 @@ Ardından tarayıcıda http://localhost:8000 adresini açın. ES modülleri nede
 
 ## Teklif formu
 
-Formlar `POST /api/quote` adresine gönderilir. `functions/api/quote.js` formu doğrular, istenmeyen gönderimleri eler ve talebi Resend üzerinden info@midlandglobalsupply.com adresine HTML e-posta olarak iletir. E-postanın "yanıtla" adresi müşterinin kendisidir.
+Formlar `POST /api/quote` adresine gönderilir. `worker.js` formu doğrular, istenmeyen gönderimleri eler ve talebi Cloudflare Email Service ile info@midlandglobalsupply.com adresine HTML e-posta olarak iletir. E-postanın "yanıtla" adresi müşterinin kendisidir. `worker.js`, `work/quote_fn.js` şablonundan üretilir.
 
-## Canlıya alma (Cloudflare Pages)
+## Yayın (Cloudflare Workers)
 
-1. Cloudflare > Workers & Pages > Create > Pages > bu repoya bağlanın. Build komutu yok, çıktı klasörü `/`.
-2. Settings > Variables and secrets: `RESEND_API_KEY` (secret, Resend panelinden). İsteğe bağlı: `QUOTE_TO`, `QUOTE_FROM`.
-3. Resend > Domains: `midlandglobalsupply.com` ekleyin, verdiği DNS kayıtlarını Cloudflare DNS'e girin. Google Workspace'in MX kayıtlarına dokunmayın.
-4. Pages > Custom domains: `midlandglobalsupply.com` ve `www.midlandglobalsupply.com`. Alan adı aynı Cloudflare hesabında olmalıdır.
-5. `_headers` güvenlik başlıklarını ve önbellek kurallarını tanımlar. Satır içi bir script değişirse CSP'deki sha256 değerleri güncellenmelidir.
+- `wrangler.jsonc` Worker'ı tanımlar: sayfalar `ASSETS` ile sunulur, `/api/*` istekleri `worker.js`'e gider, `EMAIL` bağlantısı yalnızca info@midlandglobalsupply.com adresine gönderim yapar.
+- Cloudflare > Workers & Pages > bu repoya bağlı Worker. `main` dalına yapılan her yükleme siteyi otomatik günceller.
+- Email Service > Email Sending'de `midlandglobalsupply.com` alan adı tanımlıdır, info@ adresi doğrulanmış hedef adrestir. Google Workspace'in MX kayıtlarına dokunulmaz.
+- `_headers` güvenlik başlıklarını ve önbellek kurallarını tanımlar. Satır içi bir script değişirse CSP'deki sha256 değerleri güncellenmelidir. `.assetsignore` README ve yapılandırma dosyalarının yayınlanmasını engeller.
 
 ## Not
 
